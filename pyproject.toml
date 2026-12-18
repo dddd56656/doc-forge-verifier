@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doc-forge-verifier"
+version = "0.1.0"
+description = "Zero-hallucination study-companion pipeline, anti-hallucination Markdown quality gate, and zero-CDN searchable static knowledge site builder."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "苏炜炜", email = "sww1248002362@163.com" }]
+keywords = [
+    "markdown",
+    "pdf",
+    "verification",
+    "quality-gate",
+    "anti-hallucination",
+    "study-companion",
+    "static-site-generator",
+    "documentation",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+image = ["Pillow>=10.0"]
+dev = ["pytest>=7.4", "pypdf>=4.0", "Pillow>=10.0"]
+
+[project.scripts]
+docforge = "docforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["docforge*"]
